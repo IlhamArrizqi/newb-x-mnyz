@@ -1,4 +1,4 @@
-name = "Newb X §cManyzz [§fLite§c] §aV6"
+name = "Newb X §cManyzz [§fLite§c] §aV7"
 version = [0, 16, 57]
 min_supported_mc_version = [1, 26, 60]
 description = '''
@@ -9,7 +9,7 @@ description = '''
 ''' # %w = patch warning, %v = version
 authors = ["devendrn","Itszmanyzz"]
 url = "https://newb-shader.devendrn.com/"
-uuid = "0b9ae88a-aa6a-4a20-9f53-9abaed186d98" # Use https://www.uuidgenerator.net/version4
+uuid = "5c925054-4638-4741-943b-6c76fe3906a8" # Use https://www.uuidgenerator.net/version4
 materials = ["Actor", "ActorGlint", "ActorMultiTexture", "Clouds", "EndSky", "ItemInHandColor", "ItemInHandColorGlint", "ItemInHandTextured", "RenderChunk","Sky", "Stars", "SunMoon", "Weather"]
 
 [info] 
