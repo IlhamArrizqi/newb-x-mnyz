@@ -2,7 +2,7 @@ $input a_color0, a_position, a_texcoord0, a_texcoord1
 #ifdef INSTANCING
   $input i_data0, i_data1, i_data2, i_data3
 #endif
-$output v_color0, v_color1, v_fog, v_refl, v_texcoord0, v_lightmapUV, v_position, v_extra
+$output v_color0, v_color1, v_fog, v_refl, v_texcoord0, v_lightmapUV, v_position, v_extra, v_sunGlow
 
 #include <bgfx_shader.sh>
 #include <newb/main.sh>
@@ -187,6 +187,15 @@ void main() {
   #endif
 
   v_extra = vec4(shade, worldPos.y, water, shimmer);
+  
+  // xyz = view dir in sky space (same convention as nlRenderSky), w = rain factor (-1.0 = sun glow disabled)
+  #ifdef NL_TERRAIN_SUNGLOW
+    vec3 sunGlowDir = viewDir;
+    sunGlowDir.y = -sunGlowDir.y;
+    v_sunGlow = vec4(sunGlowDir, (env.end || env.nether || env.underwater) ? -1.0 : env.rainFactor);
+  #else
+    v_sunGlow = vec4(0.0, 0.0, 0.0, -1.0);
+  #endif
 
   // xyz = absolute world pos, w = rain ripple strength (rain * sky exposure)
   #ifdef NL_RAIN_RIPPLE

@@ -1,9 +1,10 @@
-$input v_color0, v_color1, v_fog, v_refl, v_texcoord0, v_lightmapUV, v_position, v_extra
+$input v_color0, v_color1, v_fog, v_refl, v_texcoord0, v_lightmapUV, v_position, v_extra, v_sunGlow
 
 #include <bgfx_shader.sh>
 #include <newb/main.sh>
 
 uniform vec4 ViewPositionAndTime;
+uniform vec4 TimeOfDay;
 
 SAMPLER2D_AUTOREG(s_MatTexture);
 SAMPLER2D_AUTOREG(s_SeasonsTexture);
@@ -68,6 +69,23 @@ void main() {
         diffuse.rgb *= 1.0 - ripple.a;
         diffuse.rgb += ripple.rgb;
       }
+    }
+  #endif
+
+  // terrain sun glow - before fog so distant blocks fade into the sky
+  #ifdef NL_TERRAIN_SUNGLOW
+    if (v_sunGlow.w >= 0.0) {
+      nl_environment sgEnv;
+      sgEnv.end = false;
+      sgEnv.nether = false;
+      sgEnv.underwater = false;
+      sgEnv.rainFactor = v_sunGlow.w;
+      sgEnv.dayFactor = 0.0;
+      sgEnv.fogCol = vec3_splat(0.0);
+      sgEnv.sunDir = vec3(0.0, 1.0, 0.0);
+      sgEnv.moonDir = vec3(0.0, -1.0, 0.0);
+      sgEnv = calculateSunParams(sgEnv, TimeOfDay.x);
+      diffuse.rgb = nlTerrainSunGlow(diffuse.rgb, normalize(v_sunGlow.xyz), sgEnv, v_lightmapUV.y);
     }
   #endif
 

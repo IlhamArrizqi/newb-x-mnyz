@@ -201,6 +201,11 @@
 /* Fake godrays during sunrise/sunset */
 #define NL_GODRAY 0.8 // [toggle] 0.1 subtle ~ 0.8 strong
 
+/* Terrain sun glow (sun haze on blocks, applied in RenderChunk) */
+#define NL_TERRAIN_SUNGLOW 1.0                          // [toggle] 0.2 subtle ~ 2.0 strong
+#define NL_TERRAIN_SUNGLOW_COL vec3(1.0,0.95,0.85)      // glow color during day
+#define NL_TERRAIN_SUNSET_GLOW_COL vec3(1.0,0.55,0.20)  // glow color during sunrise/sunset
+
 /* Sky reflection */
 #define NL_GROUND_REFL 1.0       // [toggle] 0.2 slightly reflective ~ 1.0 fully reflect sky
 #define NL_GROUND_RAIN_WETNESS 1.0 // 0.0 no wetness ~ 1.0 fully wet blocks when raining
