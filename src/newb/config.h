@@ -203,8 +203,8 @@
 
 /* Terrain sun glow (sun haze on blocks, applied in RenderChunk) */
 #define NL_TERRAIN_SUNGLOW 1.0                          // [toggle] 0.2 subtle ~ 2.0 strong
-#define NL_TERRAIN_SUNGLOW_COL vec3(1.0,0.95,0.85)      // glow color during day
-#define NL_TERRAIN_SUNSET_GLOW_COL vec3(1.0,0.55,0.20)  // glow color during sunrise/sunset
+#define NL_TERRAIN_SUNGLOW_COL vec3(1.0,0.88,0.95)      // glow color during day
+#define NL_TERRAIN_SUNSET_GLOW_COL vec3(1.0,0.38,0.58)  // glow color during sunrise/sunset
 
 /* Sky reflection */
 #define NL_GROUND_REFL 1.0       // [toggle] 0.2 slightly reflective ~ 1.0 fully reflect sky
