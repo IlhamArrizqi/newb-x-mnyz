@@ -27,6 +27,7 @@ vec3 applySunGlow(vec3 rd, vec3 sunDir, vec3 baseColor, vec3 glowColor,
 }
 
 vec3 nlTerrainSunGlow(vec3 light, vec3 rd, nl_environment env, float skyLight) {
+#ifdef NL_TERRAIN_SUNGLOW
   float sunUp = smoothstep(-0.10, 0.15, env.sunDir.y);
   float exposure = smoothstep(0.4, 0.95, skyLight);
   float mask = sunUp * exposure * (1.0 - env.rainFactor);
@@ -38,6 +39,9 @@ vec3 nlTerrainSunGlow(vec3 light, vec3 rd, nl_environment env, float skyLight) {
   vec3 glowed = applySunGlow(rd, env.sunDir, light, glowColor,
                              sunsetFactor, env.rainFactor, -0.7, scale);
   return mix(light, glowed, mask);
+#else
+  return light;
+#endif
 }
 
 #endif

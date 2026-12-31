@@ -30,7 +30,7 @@ credits = '''
 
 [[subpack]]
 define = "CLASSIC_NEWB"
-materials = ["Sky", "Clouds"]
+materials = ["Sky", "Clouds", "RenderChunk"]
 description = '''
 Classic Newb (no additional feature)
 '''
