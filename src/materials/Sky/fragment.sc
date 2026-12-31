@@ -73,7 +73,7 @@ vec3 renderWispy(vec3 color, vec3 v, float t, vec3 horC, vec3 zenC) {
 
   // empty sky area
   float cover = smoothstep(0.3, 0.7, texture2DLod(s_NoiseTexture, p / 24.0 + vec2(0.5, 0.2), 0.0).g);
-  cover *= smoothstep(0.0, 0.3, v.y);
+  cover *= smoothstep(0.0, 0.18, v.y);
 
   vec3 lit = horC * 1.5;
   float lum = dot(zenC, vec3(0.21, 0.72, 0.07));
@@ -84,7 +84,7 @@ vec3 renderWispy(vec3 color, vec3 v, float t, vec3 horC, vec3 zenC) {
     vec2 uv = p * (1.0 - 0.06*fi) * vec2(0.35, 1.4) / 8.0 + vec2(0.19, 0.07)*fi;
     float n = 0.55*texture2DLod(s_NoiseTexture, uv, 0.0).r
             + 0.30*texture2DLod(s_NoiseTexture, uv*2.0 + vec2(0.37, 0.61), 0.0).g
-            + 0.15*texture2DLod(s_NoiseTexture, uv*4.0 + vec2(0.13, 0.79), 0.0).r;
+            + 0.22*texture2DLod(s_NoiseTexture, uv*4.0 + vec2(0.13, 0.79), 0.0).r;
     float d = smoothstep(0.46, 0.8, n) * cover * NL_WISPY_OPACITY;
     color = mix(color, mix(amb, lit, fi / float(NL_WISPY_LAYERS)), d);
   }
