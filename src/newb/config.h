@@ -31,16 +31,16 @@
 #define NL_TONEMAP_TYPE 3              // 1:Exponential, 2:Reinhard, 3:Extended Reinhard, 4:ACES
 #define NL_GAMMA 1.0                  // 0.3 low ~ 2.0 high
 #define NL_EXPOSURE 1.05              // [toggle] 0.5 dark ~ 3.0 bright
-#define NL_SATURATION 1.5            // [toggle] 0.0 grayscale ~ 4.0 super saturated
+#define NL_SATURATION 1.35            // [toggle] 0.0 grayscale ~ 4.0 super saturated
 #define NL_TINT                      // [toggle] enable light/dark tone tinting
-#define NL_TINT_LOW  vec3(0.72,0.68,0.66) // color tint for dark tone
+#define NL_TINT_LOW  vec3(0.82,0.80,0.82) // color tint for dark tone
 #define NL_TINT_HIGH vec3(1.08,1.0,0.9) // color tint for light tone
 
 /* Lighting */
 #define NL_SUNLIGHT_INTENSITY   3.0  // 1.0 weak ~ 5.0 bright
 #define NL_TORCHLIGHT_INTENSITY 1.7  // 0.5 weak ~ 3.0 bright
-#define NL_SHADOW_INTENSITY     0.55  // 0.0 no shadow ~ 1.0 strong shadow
-#define NL_MIN_LIGHTING_BOOST   2.0  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
+#define NL_SHADOW_INTENSITY     0.45  // 0.0 no shadow ~ 1.0 strong shadow
+#define NL_MIN_LIGHTING_BOOST   2.4  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
 #define NL_BLINKING_TORCH  // [toggle] flickering light
 //#define NL_CLOUD_SHADOW      // [toggle] cloud shadow (simple clouds only)
 
@@ -49,9 +49,9 @@
 #define NL_END_AMBIENT    vec3(1.98,1.25,2.3)
 
 /* Sun/moon light color */
-#define NL_DAWN_SUNLIGHT_COL   vec3(1.45,0.8,0.1)
+#define NL_DAWN_SUNLIGHT_COL   vec3(1.35,0.90,0.45)
 #define NL_NOON_SUNLIGHT_COL   vec3(1.12,1.1,1.1)
-#define NL_NIGHT_MOONLIGHT_COL vec3(0.08,0.12,0.22)
+#define NL_NIGHT_MOONLIGHT_COL vec3(0.14,0.20,0.34)
 
 /* Torch colors */
 #define NL_OVERWORLD_TORCH_COL  vec3(0.95,0.75,0.55)
@@ -140,10 +140,10 @@
 /* Rounded cloud settings */
 #define NL_CLOUD2_THICKNESS 1.0            // 0.5 slim ~ 5.0 fat
 #define NL_CLOUD2_RAIN_THICKNESS 1.0       // 0.5 slim ~ 5.0 fat
-#define NL_CLOUD2_STEPS 3                  // 3 low quality ~ 16 high quality
+#define NL_CLOUD2_STEPS 5                  // 3 low quality ~ 16 high quality
 #define NL_CLOUD2_SCALE vec2(0.033, 0.033) // 0.003 large ~ 0.3 tiny
 #define NL_CLOUD2_SHAPE vec2(0.5, 0.5)     // 0.0 round ~ 1.0 box vec2(horizontal shape, vertical shape)
-#define NL_CLOUD2_DENSITY 20.5             // 1.0 blurry ~ 100.0 sharp
+#define NL_CLOUD2_DENSITY 4.0             // 1.0 blurry ~ 100.0 sharp
 #define NL_CLOUD2_VELOCITY 1.0             // 0.0 static ~ 4.0 very fast
 #define NL_CLOUD2_SMOOTH                      // [toggle] super soft clouds
 //#define NL_CLOUD2_LAYER2                      // [toggle] extra cloud layer
@@ -204,7 +204,7 @@
 /* Terrain sun glow (sun haze on blocks, applied in RenderChunk) */
 #define NL_TERRAIN_SUNGLOW 1.0                          // [toggle] 0.2 subtle ~ 2.0 strong
 #define NL_TERRAIN_SUNGLOW_COL vec3(1.0,0.88,0.95)      // glow color during day
-#define NL_TERRAIN_SUNSET_GLOW_COL vec3(1.0,0.38,0.58)  // glow color during sunrise/sunset
+#define NL_TERRAIN_SUNSET_GLOW_COL vec3(1.0,0.58,0.58)  // glow color during sunrise/sunset
 
 /* Sky reflection */
 #define NL_GROUND_REFL 1.0       // [toggle] 0.2 slightly reflective ~ 1.0 fully reflect sky
@@ -254,60 +254,17 @@
 */
 
 #ifdef NIGHT_VISION
-  // dibuat ulang: NL_NIGHT_BRIGHTNESS/NL_CAVE_BRIGHTNESS dari manyzz tidak dipakai kode mana pun,
-  // jadi subpack aslinya tidak berefek. Sekarang cahaya minimum dipaksa di lighting.h
   #define NL_NIGHT_VISION_LIGHT 1.6
 #endif
 
-#ifdef CLASSIC_NIGHT
-  #undef NL_AURORA
-  #undef NL_AURORA_3D
-  #undef NL_GALAXY_STARS
-  #undef NL_SHOOTING_STAR
-#endif
-
-#ifdef NO_AURORA
-  #undef NL_AURORA
-  #undef NL_AURORA_3D
-#endif
-
-#ifdef VANILLA_CLOUDS
-  #undef NL_CLOUD_TYPE
-  #undef NL_CLOUD0_MULTILAYER
-  #define NL_CLOUD_TYPE 0
-  #undef NL_CLOUD_SHADOW
-#endif
-
-#ifdef MULTILAYER_VANILLA_CLOUDS
-  #undef NL_CLOUD_TYPE
-  #define NL_CLOUD_TYPE 0
-  #undef NL_CLOUD_SHADOW
-#endif
-
-#ifdef SOFT_CLOUDS
-  #undef NL_CLOUD_TYPE
-  #define NL_CLOUD_TYPE 1
-#endif
-
-#ifdef ROUNDED_CLOUDS
-  #undef NL_CLOUD_TYPE
-  #undef NL_CLOUD2_SMOOTH
-  #define NL_CLOUD_TYPE 2
-  #undef NL_CLOUD_SHADOW // TODO: Cloud shadow for rounded, realistic clouds
-#endif
-
-#ifdef MULTILAYER_ROUNDED_CLOUDS
-  #undef NL_CLOUD_TYPE
-  #undef NL_CLOUD2_SMOOTH
-  #define NL_CLOUD_TYPE 2
-  #define NL_CLOUD2_LAYER2
-  #undef NL_CLOUD_SHADOW
-#endif
-
-#ifdef REALISTIC_CLOUDS
+#ifdef CLASSIC_NEWB
   #undef NL_CLOUD_TYPE
   #define NL_CLOUD_TYPE 3
-  #undef NL_CLOUD_SHADOW
+  #undef NL_AURORA_3D
+  #undef NL_TERRAIN_SUNGLOW
+  #undef NL_RAIN_RIPPLE
+  #undef NL_LAVA_WAVE
+  #undef NL_END_BLACKHOLE
 #endif
 
 #endif

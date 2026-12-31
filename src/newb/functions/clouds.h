@@ -41,25 +41,23 @@ vec4 renderCloudsSimple(nl_skycolor skycol, vec3 pos, highp float t, float rain)
 float nlCloudSmoothNoise(vec2 p){
   vec2 p0 = floor(p);
   vec2 u = p-p0;
+  u *= u*(3.0-2.0*u);
 
-  u *= u*(2.0-1.0*u);
-  vec2 v = 1.0 - u;
-
-  float c1 = rand(p0);
-  float c2 = rand(p0+vec2(1.0,0.0));
-  float c3 = rand(p0+vec2(0.0,1.0));
-  float c4 = rand(p0+vec2(1.0,1.0));
-  float c5 = rand(p0+vec2(1.0,0.0));
-  float c6 = rand(p0+vec2(1.0,0.0));
-
-  float n = v.y*mix(c1,c2,u.x+c6) + u.y*(c3*v.x+c4+c5*u.x);
-  return n;
+  return mix(
+    mix(rand(p0), rand(p0+vec2(1.0,0.0)), u.x),
+    mix(rand(p0+vec2(0.0,1.0)), rand(p0+vec2(1.0,1.0)), u.x),
+    u.y
+  );
 }
 #endif
 // rounded clouds 3D density map
 float cloudDf(vec3 pos, float rain, vec2 boxiness) {
   #ifdef NL_CLOUD2_SMOOTH
-    pos.xz += 1.99*nlCloudSmoothNoise(99.99*pos.xz);
+  vec2 warp = vec2(
+    nlCloudSmoothNoise(3.0*pos.xz),
+    nlCloudSmoothNoise(3.0*pos.xz + 17.0)
+  );
+  pos.xz += 0.5*(warp - 0.5);
   #endif
   boxiness *= 0.999;
   vec2 p0 = floor(pos.xz);

@@ -1,4 +1,4 @@
-name = "Newb X §cManyzz [§fRemake§c] §aV11"
+name = "Newb X §cManyzz [§fRemake§c] §aV12"
 version = [0, 16, 57]
 min_supported_mc_version = [1, 26, 60]
 description = '''
@@ -9,7 +9,7 @@ description = '''
 ''' # %w = patch warning, %v = version
 authors = ["devendrn","Itszmanyzz"]
 url = "https://newb-shader.devendrn.com/"
-uuid = "90302887-48d2-491a-831a-ba5516ea7598" # Use https://www.uuidgenerator.net/version4
+uuid = "1aa39148-319a-439d-9887-2652cc2a9af0" # Use https://www.uuidgenerator.net/version4
 materials = ["Actor", "ActorGlint", "ActorMultiTexture", "Clouds", "EndSky", "ItemInHandColor", "ItemInHandColorGlint", "ItemInHandTextured", "RenderChunk","Sky", "Stars", "SunMoon", "Weather"]
 
 [info] 
@@ -29,59 +29,10 @@ credits = '''
 # right-most subpack is enabled by default
 
 [[subpack]]
-define = "MULTILAYER_ROUNDED_CLOUDS"
-materials = ["Clouds", "RenderChunk"]
-description = '''
-Multilayer Rounded Clouds
-'''
-
-[[subpack]]
-define = "ROUNDED_CLOUDS"
-materials = ["Clouds", "RenderChunk"]
-description = '''
-Rounded Clouds
-'''
-
-[[subpack]]
-define = "REALISTIC_CLOUDS"
-materials = ["Clouds", "RenderChunk"]
-description = '''
-Realistic Clouds
-'''
-
-[[subpack]]
-define = "SOFT_CLOUDS"
-materials = ["Clouds"]
-description = '''
-Soft Clouds
-'''
-
-[[subpack]]
-define = "MULTILAYER_VANILLA_CLOUDS"
-materials = ["Clouds", "RenderChunk"]
-description = '''
-Multilayer Vanilla Clouds
-'''
-
-[[subpack]]
-define = "VANILLA_CLOUDS"
-materials = ["Clouds", "RenderChunk"]
-description = '''
-Vanilla Clouds
-'''
-
-[[subpack]]
-define = "NO_AURORA"
+define = "CLASSIC_NEWB"
 materials = ["Sky", "Clouds"]
 description = '''
-No Aurora
-'''
-
-[[subpack]]
-define = "CLASSIC_NIGHT"
-materials = ["Sky", "Clouds"]
-description = '''
-Classic Night
+Classic Newb (no additional feature)
 '''
 
 [[subpack]]
