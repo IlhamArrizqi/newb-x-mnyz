@@ -122,7 +122,7 @@
 #define NL_UNDERWATER_TINT vec3(0.9,1.0,0.9) // fog tint color when underwater
 
 /* Cloud type */
-#define NL_CLOUD_TYPE 2 // 0:vanilla, 1:soft, 2:rounded, 3:realistic
+#define NL_CLOUD_TYPE 3 // 0:vanilla, 1:soft, 2:rounded, 3:realistic
 
 /* Vanilla cloud settings - make sure to remove clouds.png when using this */
 #define NL_CLOUD0_THICKNESS 2.1      // 0.5 slim ~ 8.0 fat
@@ -161,6 +161,13 @@
 #define NL_CLOUD3_SPEED 0.03            // 0.0 static ~ 4.0 fast moving
 #define NL_CLOUD3_SHADOW 0.9             // 0.1 subtle ~ 1.0 dark
 #define NL_CLOUD3_SHADOW_OFFSET 0.3      // 0.05 minimal ~ 1.0 large
+
+/* Wispy clouds */
+#define NL_CLOUD_WISPY          // [toggle]
+#define NL_WISPY_SCALE 1.0      // lebih besar = serat lebih kecil
+#define NL_WISPY_SPEED 0.03     // kecepatan gerak
+#define NL_WISPY_LAYERS 3       // 2 ringan ~ 4 tebal
+#define NL_WISPY_OPACITY 0.6    // 0.2 tipis ~ 1.0 pekat
 
 /* Aurora settings */
 #define NL_AURORA 2.2           // [toggle] 0.4 dim ~ 4.0 very bright
@@ -258,8 +265,7 @@
 #endif
 
 #ifdef CLASSIC_NEWB
-  #undef NL_CLOUD_TYPE
-  #define NL_CLOUD_TYPE 3
+  #undef NL_CLOUD_WISPY
   #undef NL_AURORA_3D
   #undef NL_TERRAIN_SUNGLOW
   #undef NL_RAIN_RIPPLE

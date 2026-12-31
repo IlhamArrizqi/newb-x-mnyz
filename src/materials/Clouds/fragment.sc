@@ -41,7 +41,11 @@ void main() {
       vec2 p = (vDir.xz)/(0.015 + 0.035*abs(vDir.y));
       p += 0.035*CameraPosition.xz;
 
-      vec4 clouds = renderClouds(p, v_color2.w, v_color1.w, v_color2.rgb, v_color1.rgb, NL_CLOUD3_SCALE, NL_CLOUD3_SPEED, NL_CLOUD3_SHADOW);
+      #ifdef NL_CLOUD_WISPY
+        vec4 clouds = vec4_splat(0.0); // Clouds drawn in the sky
+      #else
+        vec4 clouds = renderClouds(p, v_color2.w, v_color1.w, v_color2.rgb, v_color1.rgb, NL_CLOUD3_SCALE, NL_CLOUD3_SPEED, NL_CLOUD3_SHADOW);
+      #endif
       color = clouds;
 
       #ifdef NL_AURORA
