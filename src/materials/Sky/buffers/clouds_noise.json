@@ -9,7 +9,7 @@
   "default_texture": "",
   "unordered_access": false,
   "slot_count": 1,
-  "texture_path": "textures/newb/NoiseTexture",
+  "texture_path": "textures/newb/WispyClouds",
   "unknown": 0,
   "sampler_state": { "filter": "Bilinear", "wrapping": "Repeat" },
   "custom_type_info": {}

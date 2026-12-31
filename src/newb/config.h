@@ -164,10 +164,9 @@
 
 /* Wispy clouds */
 #define NL_CLOUD_WISPY          // [toggle]
-#define NL_WISPY_SCALE 1.0      // lebih besar = serat lebih kecil
+#define NL_WISPY_SCALE 1.0      // kecil = awan lebih besar
 #define NL_WISPY_SPEED 0.03     // kecepatan gerak
-#define NL_WISPY_LAYERS 3       // 2 ringan ~ 4 tebal
-#define NL_WISPY_OPACITY 0.5    // 0.2 tipis ~ 1.0 pekat
+#define NL_WISPY_OPACITY 0.85   // ketebalan
 
 /* Aurora settings */
 #define NL_AURORA 2.2           // [toggle] 0.4 dim ~ 4.0 very bright

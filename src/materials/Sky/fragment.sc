@@ -64,31 +64,16 @@ SAMPLER2D_AUTOREG(s_NoiseTexture);
 vec3 renderWispy(vec3 color, vec3 v, float t, vec3 horC, vec3 zenC) {
   if (v.y < 0.02) return color;
 
-  vec2 p = v.xz / (v.y + 0.15) * NL_WISPY_SCALE;
-  p.x += t * NL_WISPY_SPEED;
+  vec2 uv = v.xz / (v.y + 0.25) * NL_WISPY_SCALE / 5.0;
+  uv.x += t * NL_WISPY_SPEED / 5.0;
 
-  // curved fibers
-  vec2 w = texture2DLod(s_NoiseTexture, p / 20.0, 0.0).rg;
-  p += 1.6 * (w - 0.5);
+  float d = texture2DLod(s_NoiseTexture, uv, 0.0).r;
+  float g = texture2DLod(s_NoiseTexture, uv*3.0 + vec2(0.37, 0.61), 0.0).g;
+  d = saturate(d*(0.55 + 0.9*g)) * smoothstep(0.02, 0.22, v.y) * NL_WISPY_OPACITY;
 
-  // empty sky area
-  float cover = smoothstep(0.3, 0.7, texture2DLod(s_NoiseTexture, p / 24.0 + vec2(0.5, 0.2), 0.0).g);
-  cover *= smoothstep(0.0, 0.18, v.y);
-
-  vec3 lit = horC * 1.5;
   float lum = dot(zenC, vec3(0.21, 0.72, 0.07));
   vec3 amb = mix(horC + zenC, mix(vec3_splat(lum), zenC, 0.7), 0.2);
-
-  for (int i = 0; i < NL_WISPY_LAYERS; i++) {
-    float fi = float(i);
-    vec2 uv = p * (1.0 - 0.06*fi) * vec2(0.35, 1.4) / 8.0 + vec2(0.19, 0.07)*fi;
-    float n = 0.55*texture2DLod(s_NoiseTexture, uv, 0.0).r
-            + 0.30*texture2DLod(s_NoiseTexture, uv*2.0 + vec2(0.37, 0.61), 0.0).g
-            + 0.22*texture2DLod(s_NoiseTexture, uv*4.0 + vec2(0.13, 0.79), 0.0).r;
-    float d = smoothstep(0.46, 0.8, n) * cover * NL_WISPY_OPACITY;
-    color = mix(color, mix(amb, lit, fi / float(NL_WISPY_LAYERS)), d);
-  }
-  return color;
+  return mix(color, mix(amb, horC*1.5, g), d);
 }
 #endif
 
