@@ -1,7 +1,7 @@
 {
   "name": "NoiseVoxel",
-  "reg1": 8,
-  "reg2": 8,
+  "register_slot": 8,
+  "binding_slot": 8,
   "type": "texture2D",
   "precision": "lowp",
   "access": "readonly",
